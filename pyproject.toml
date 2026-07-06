@@ -1,0 +1,28 @@
+[project]
+name = "simplefy-mcp-odoo"
+version = "0.1.0"
+description = "MCP Server nativo de Odoo by Simpledigital — conecta Odoo a cualquier MCP client (Claude Desktop, Cursor, VS Code)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "LGPL-3.0"}
+authors = [{name = "Simpledigital", email = "admin@simpledigital.cl"}]
+keywords = ["odoo", "mcp", "model-context-protocol", "simpledigital", "erp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = ["mcp[cli]>=1.2.0", "httpx>=0.27.0"]
+
+[project.scripts]
+simplefy-mcp-odoo = "simplefy_mcp_odoo.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/simplefy_mcp_odoo"]
